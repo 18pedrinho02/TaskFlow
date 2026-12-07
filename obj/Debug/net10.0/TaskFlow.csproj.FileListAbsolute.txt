@@ -1,0 +1,15 @@
+C:\Users\OMEN\Documents\SE\TaskFlow\bin\Debug\net10.0\TaskFlow.exe
+C:\Users\OMEN\Documents\SE\TaskFlow\bin\Debug\net10.0\TaskFlow.deps.json
+C:\Users\OMEN\Documents\SE\TaskFlow\bin\Debug\net10.0\TaskFlow.runtimeconfig.json
+C:\Users\OMEN\Documents\SE\TaskFlow\bin\Debug\net10.0\TaskFlow.dll
+C:\Users\OMEN\Documents\SE\TaskFlow\bin\Debug\net10.0\TaskFlow.pdb
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.AssemblyInfoInputs.cache
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.AssemblyInfo.cs
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.csproj.CoreCompileInputs.cache
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.dll
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\refint\TaskFlow.dll
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.pdb
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.genruntimeconfig.cache
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\ref\TaskFlow.dll
+C:\Users\OMEN\Documents\SE\TaskFlow\obj\Debug\net10.0\TaskFlow.sourcelink.json
