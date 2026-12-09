@@ -31,7 +31,8 @@ while (isRunning)
     Console.WriteLine("4-Find Task");
     Console.WriteLine("5-Filter By Status");
     Console.WriteLine("6-Filter By Priority");
-    Console.WriteLine("7-Sair");
+    Console.WriteLine("7-Edit task");
+    Console.WriteLine("8-Exit");
     string? option = Console.ReadLine();
     switch (option)
     {
@@ -207,6 +208,81 @@ while (isRunning)
             break;
 
         case "7":
+            Console.WriteLine("1-Edit title");
+            Console.WriteLine("2-Edit description");
+            Console.WriteLine("3-Edit priority");
+            Console.WriteLine("4-Edit status");
+            Console.WriteLine("5-Exit");
+            string? editTaskOption = Console.ReadLine();
+            switch (editTaskOption)
+            {
+                case "1":
+                Console.WriteLine("Write the title of the task you want to change:");
+                string? taskToChangeTitle = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(taskToChangeTitle))
+                {
+                    Console.WriteLine("Title cannot be empty!");
+                }else{
+                    TaskItem? taskToChangeTitleExists = tasks.FindTask(taskToChangeTitle);
+                    if(taskToChangeTitleExists != null)
+                        {
+                            Console.WriteLine("Enter the new title:");
+                            string? newTitle = Console.ReadLine();
+                            if (string.IsNullOrWhiteSpace(newTitle))
+                            {
+                                    Console.WriteLine("New title cannot be empty!");
+                            }else{
+                                try
+                                {
+                                    taskToChangeTitleExists.ChangeTitle(newTitle);
+                                    Console.WriteLine("Title updated successfully!");
+                                }catch(ArgumentException ex)
+                                {
+                                    Console.WriteLine("Error: " + ex.Message);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Task not found!");
+                        }
+                }
+                break;
+
+                case "2":
+                    Console.WriteLine("Enter the title of the task you want to change the description");
+                    string? taskToChangeDescription = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(taskToChangeDescription))
+                    {
+                        Console.WriteLine("Title cannot be empty");
+                    }
+                    else
+                    {
+                        TaskItem? taskToChangeDescriptionExists = tasks.FindTask(taskToChangeDescription);
+                        if(taskToChangeDescriptionExists != null)
+                        {
+                            Console.WriteLine("Enter the new description:");
+                            string? newDescription = Console.ReadLine();
+                            if (string.IsNullOrWhiteSpace(newDescription))
+                            {
+                                Console.WriteLine("Description cannot be empty!");
+                            }
+                            else
+                            {
+                                taskToChangeDescriptionExists.ChangeDescription(newDescription);
+                                Console.WriteLine("Description updated successfully!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Task not found!");
+                        }
+                    }
+                break;
+            }
+            break;
+
+        case "8":
             isRunning = false;
             break;
 
