@@ -279,6 +279,57 @@ while (isRunning)
                         }
                     }
                 break;
+
+                case "3":
+                Console.WriteLine("Enter the title of the task you want do change priority:");
+                string? taskToChangePriority = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(taskToChangePriority))
+                    {
+                        Console.WriteLine("Title cannot be empty!");
+                    }
+                    else
+                    {
+                        TaskItem? taskToChangePriorityExists = tasks.FindTask(taskToChangePriority);
+                        if(taskToChangePriorityExists != null)
+                        {
+                            Console.WriteLine("Options:");
+                            Console.WriteLine("1-Low");
+                            Console.WriteLine("1-Normal");
+                            Console.WriteLine("1-High");
+                            Console.WriteLine("1-Critical");
+                            string? taskToChangePriorityOption = Console.ReadLine();
+                            switch (taskToChangePriorityOption)
+                            {
+                                case "1":
+                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Low);
+                                break;
+
+                                case "2":
+                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Normal);
+                                break;
+
+                                case "3":
+                                    taskToChangePriorityExists.ChangePriority(TaskPriority.High);
+                                break;
+
+                                case "4":
+                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Critical);
+                                break;
+
+                                default:
+                                    Console.WriteLine("Option not valid!");
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Task not found!");
+                        }
+                    }
+                break;
+
+                default:
+                break;
             }
             break;
 
