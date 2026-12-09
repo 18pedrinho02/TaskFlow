@@ -33,7 +33,22 @@ public class TaskItem
 
     public void ChangePriority(TaskPriority newPriority)
     {
+        if (!Enum.IsDefined(newPriority))
+        {
+            throw new ArgumentException("Invalid priority.");
+        }
+
         Priority = newPriority;
+    }
+
+    public void ChangeStatus(TaskStatus newStatus)
+    {
+        if (!Enum.IsDefined(newStatus))
+        {
+            throw new ArgumentException("Invalid Status.");
+        }
+        
+        Status = newStatus;
     }
 
     public void ChangeTitle(string newTitle)

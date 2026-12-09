@@ -21,6 +21,29 @@ static void DisplayTasks(IEnumerable<TaskItem> tasks)
         DisplayTask(task);
     }
 }
+static TaskItem? FindTaskOrNotify(TaskManager tasks)
+{
+    Console.WriteLine("Enter the title of the task:");
+    string? title = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(title))
+    {
+        Console.WriteLine("Title cannot be empty!");
+        return null;
+    }
+    else
+    {
+        TaskItem? titleExists = tasks.FindTask(title);
+        if (titleExists  != null)
+        {
+            return titleExists;
+        }
+        else
+        {
+            Console.WriteLine("Task not found!");
+            return null;
+        }
+    }
+}
 
 while (isRunning)
 {
@@ -217,114 +240,117 @@ while (isRunning)
             switch (editTaskOption)
             {
                 case "1":
-                Console.WriteLine("Write the title of the task you want to change:");
-                string? taskToChangeTitle = Console.ReadLine();
-                if (string.IsNullOrWhiteSpace(taskToChangeTitle))
-                {
-                    Console.WriteLine("Title cannot be empty!");
-                }else{
-                    TaskItem? taskToChangeTitleExists = tasks.FindTask(taskToChangeTitle);
-                    if(taskToChangeTitleExists != null)
+                    TaskItem? taskToChangeTitle = FindTaskOrNotify(tasks);
+                    if(taskToChangeTitle != null)
+                    {
+                        Console.WriteLine("Enter the new Title");
+                        string? newTitle = Console.ReadLine();
+                        if (string.IsNullOrWhiteSpace(newTitle))
                         {
-                            Console.WriteLine("Enter the new title:");
-                            string? newTitle = Console.ReadLine();
-                            if (string.IsNullOrWhiteSpace(newTitle))
-                            {
-                                    Console.WriteLine("New title cannot be empty!");
-                            }else{
-                                try
-                                {
-                                    taskToChangeTitleExists.ChangeTitle(newTitle);
-                                    Console.WriteLine("Title updated successfully!");
-                                }catch(ArgumentException ex)
-                                {
-                                    Console.WriteLine("Error: " + ex.Message);
-                                }
-                            }
+                            Console.WriteLine("New title cannot be empty!");
                         }
                         else
                         {
-                            Console.WriteLine("Task not found!");
+                            taskToChangeTitle.ChangeTitle(newTitle);
+                            Console.WriteLine("Title updated successfully!");
                         }
-                }
+                    }
+
                 break;
 
                 case "2":
-                    Console.WriteLine("Enter the title of the task you want to change the description");
-                    string? taskToChangeDescription = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(taskToChangeDescription))
+                    TaskItem? taskToChangeDescription = FindTaskOrNotify(tasks);
+                    if (taskToChangeDescription != null)
                     {
-                        Console.WriteLine("Title cannot be empty");
-                    }
-                    else
-                    {
-                        TaskItem? taskToChangeDescriptionExists = tasks.FindTask(taskToChangeDescription);
-                        if(taskToChangeDescriptionExists != null)
+                        Console.WriteLine("Enter the new description:");
+                        string? newDescription = Console.ReadLine();
+                        if (string.IsNullOrWhiteSpace(newDescription))
                         {
-                            Console.WriteLine("Enter the new description:");
-                            string? newDescription = Console.ReadLine();
-                            if (string.IsNullOrWhiteSpace(newDescription))
-                            {
-                                Console.WriteLine("Description cannot be empty!");
-                            }
-                            else
-                            {
-                                taskToChangeDescriptionExists.ChangeDescription(newDescription);
-                                Console.WriteLine("Description updated successfully!");
-                            }
+                            Console.WriteLine("New description cannot be empty!");
                         }
                         else
                         {
-                            Console.WriteLine("Task not found!");
+                            taskToChangeDescription.ChangeDescription(newDescription);
+                            Console.WriteLine("Description updated successfully!");
                         }
                     }
                 break;
 
                 case "3":
-                Console.WriteLine("Enter the title of the task you want do change priority:");
-                string? taskToChangePriority = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(taskToChangePriority))
+                TaskItem? taskToChangePriority = FindTaskOrNotify(tasks);
+                    if (taskToChangePriority != null)
                     {
-                        Console.WriteLine("Title cannot be empty!");
-                    }
-                    else
-                    {
-                        TaskItem? taskToChangePriorityExists = tasks.FindTask(taskToChangePriority);
-                        if(taskToChangePriorityExists != null)
-                        {
                             Console.WriteLine("Options:");
                             Console.WriteLine("1-Low");
-                            Console.WriteLine("1-Normal");
-                            Console.WriteLine("1-High");
-                            Console.WriteLine("1-Critical");
+                            Console.WriteLine("2-Normal");
+                            Console.WriteLine("3-High");
+                            Console.WriteLine("4-Critical");
                             string? taskToChangePriorityOption = Console.ReadLine();
                             switch (taskToChangePriorityOption)
                             {
                                 case "1":
-                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Low);
+                                    taskToChangePriority.ChangePriority(TaskPriority.Low);
+                                    Console.WriteLine("Priority updated successfully!");
                                 break;
 
                                 case "2":
-                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Normal);
+                                    taskToChangePriority.ChangePriority(TaskPriority.Normal);
+                                    Console.WriteLine("Priority updated successfully!");
                                 break;
 
                                 case "3":
-                                    taskToChangePriorityExists.ChangePriority(TaskPriority.High);
+                                    taskToChangePriority.ChangePriority(TaskPriority.High);
+                                    Console.WriteLine("Priority updated successfully!");
                                 break;
 
                                 case "4":
-                                    taskToChangePriorityExists.ChangePriority(TaskPriority.Critical);
+                                    taskToChangePriority.ChangePriority(TaskPriority.Critical);
+                                    Console.WriteLine("Priority updated successfully!");
                                 break;
 
                                 default:
                                     Console.WriteLine("Option not valid!");
                                 break;
                             }
-                        }
-                        else
-                        {
-                            Console.WriteLine("Task not found!");
-                        }
+                    }
+                break;
+
+                case "4":
+                    TaskItem? taskToChangeStatus = FindTaskOrNotify(tasks);
+                    if (taskToChangeStatus != null)
+                    {
+                            Console.WriteLine("Options:");
+                            Console.WriteLine("1-Pendind");
+                            Console.WriteLine("2-In Progress");
+                            Console.WriteLine("3-Completed");
+                            Console.WriteLine("4-Cancelled");
+                            string? taskToChangeStatusOption = Console.ReadLine();
+                            switch (taskToChangeStatusOption)
+                            {
+                                case "1":
+                                    taskToChangeStatus.ChangeStatus(TaskStatus.Pending);
+                                    Console.WriteLine("Status updated successfully!");
+                                break;
+
+                                case "2":
+                                    taskToChangeStatus.ChangeStatus(TaskStatus.InProgress);
+                                    Console.WriteLine("Status updated successfully!");
+                                break;
+
+                                case "3":
+                                    taskToChangeStatus.ChangeStatus(TaskStatus.Completed);
+                                    Console.WriteLine("Status updated successfully!");
+                                break;
+
+                                case "4":
+                                    taskToChangeStatus.ChangeStatus(TaskStatus.Cancelled);
+                                    Console.WriteLine("Status updated successfully!");
+                                break;
+
+                                default:
+                                    Console.WriteLine("Invalid Option!");
+                                break;
+                            }
                     }
                 break;
 
