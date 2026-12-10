@@ -286,32 +286,24 @@ while (isRunning)
                             Console.WriteLine("3-High");
                             Console.WriteLine("4-Critical");
                             string? taskToChangePriorityOption = Console.ReadLine();
-                            switch (taskToChangePriorityOption)
+                            bool result = Enum.TryParse(taskToChangePriorityOption, out TaskPriority priority);
+                        if (result)
+                        {
+                            if (!Enum.IsDefined(priority))
                             {
-                                case "1":
-                                    taskToChangePriority.ChangePriority(TaskPriority.Low);
-                                    Console.WriteLine("Priority updated successfully!");
-                                break;
-
-                                case "2":
-                                    taskToChangePriority.ChangePriority(TaskPriority.Normal);
-                                    Console.WriteLine("Priority updated successfully!");
-                                break;
-
-                                case "3":
-                                    taskToChangePriority.ChangePriority(TaskPriority.High);
-                                    Console.WriteLine("Priority updated successfully!");
-                                break;
-
-                                case "4":
-                                    taskToChangePriority.ChangePriority(TaskPriority.Critical);
-                                    Console.WriteLine("Priority updated successfully!");
-                                break;
-
-                                default:
-                                    Console.WriteLine("Option not valid!");
-                                break;
+                                Console.WriteLine("Option not valid!");
                             }
+                            else
+                            {
+                                taskToChangePriority.ChangePriority(priority);
+                                Console.WriteLine("Priority updated successfully!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Option not valid!");
+                        }
+                            
                     }
                 break;
 
@@ -320,37 +312,35 @@ while (isRunning)
                     if (taskToChangeStatus != null)
                     {
                             Console.WriteLine("Options:");
-                            Console.WriteLine("1-Pendind");
+                            Console.WriteLine("1-Pending");
                             Console.WriteLine("2-In Progress");
                             Console.WriteLine("3-Completed");
                             Console.WriteLine("4-Cancelled");
                             string? taskToChangeStatusOption = Console.ReadLine();
-                            switch (taskToChangeStatusOption)
+                        if (string.IsNullOrWhiteSpace(taskToChangeStatusOption))
+                        {
+                            Console.WriteLine("Option not valid!");
+                        }
+                        else
+                        {
+                            bool result = Enum.TryParse(taskToChangeStatusOption, out TaskStatus status);
+                            if (result)
                             {
-                                case "1":
-                                    taskToChangeStatus.ChangeStatus(TaskStatus.Pending);
+                                if (!Enum.IsDefined(status))
+                                {
+                                    Console.WriteLine("Option not valid!");
+                                }
+                                else
+                                {
+                                    taskToChangeStatus.ChangeStatus(status);
                                     Console.WriteLine("Status updated successfully!");
-                                break;
-
-                                case "2":
-                                    taskToChangeStatus.ChangeStatus(TaskStatus.InProgress);
-                                    Console.WriteLine("Status updated successfully!");
-                                break;
-
-                                case "3":
-                                    taskToChangeStatus.ChangeStatus(TaskStatus.Completed);
-                                    Console.WriteLine("Status updated successfully!");
-                                break;
-
-                                case "4":
-                                    taskToChangeStatus.ChangeStatus(TaskStatus.Cancelled);
-                                    Console.WriteLine("Status updated successfully!");
-                                break;
-
-                                default:
-                                    Console.WriteLine("Invalid Option!");
-                                break;
+                                }
                             }
+                            else
+                            {
+                                Console.WriteLine("Option not valid!");
+                            }
+                        }
                     }
                 break;
 
