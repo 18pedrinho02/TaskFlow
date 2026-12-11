@@ -49,4 +49,9 @@ public class TaskManager
     {
         return tasks.OrderByDescending(task => task.Priority).ThenBy(task => task.Title).ToList();
     }
+
+    public void LoadTasks(IEnumerable<TaskItem> loadTasks)
+    {
+        tasks.AddRange(loadTasks);
+    }
 }
