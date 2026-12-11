@@ -30,19 +30,16 @@ static TaskItem? FindTaskOrNotify(TaskManager tasks)
         Console.WriteLine("Title cannot be empty!");
         return null;
     }
-    else
+    
+    TaskItem? titleExists = tasks.FindTask(title);
+    if (titleExists  != null)
     {
-        TaskItem? titleExists = tasks.FindTask(title);
-        if (titleExists  != null)
-        {
-            return titleExists;
-        }
-        else
-        {
-            Console.WriteLine("Task not found!");
-            return null;
-        }
+        return titleExists;
     }
+        
+    Console.WriteLine("Task not found!");
+    return null;
+        
 }
 
 while (isRunning)
@@ -77,21 +74,8 @@ while (isRunning)
             break;
 
         case "2":
-            Console.WriteLine("Remove Task selected");
-            Console.WriteLine("Enter the title of the task you want to remove:");
-            string? titleToRemove = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(titleToRemove))
-            {
-                Console.WriteLine("Title cannot be empty!");
-                break;
-            }
-            TaskItem? taskToRemove = tasks.FindTask(titleToRemove);
-
-            if(taskToRemove == null)
-            {
-                Console.WriteLine("Task not found!");
-            }
-            else
+            TaskItem? taskToRemove = FindTaskOrNotify(tasks);
+            if (taskToRemove != null)
             {
                 tasks.RemoveTask(taskToRemove);
                 Console.WriteLine("Task removed successfully!");
@@ -105,26 +89,13 @@ while (isRunning)
             break;
 
         case "4":
-            Console.WriteLine("Find Task selected");
-            Console.WriteLine("Enter the title of the task you want to find:");
-            string? titleToFind = Console.ReadLine();
+            TaskItem? titleToFind = FindTaskOrNotify(tasks);
 
-            if (string.IsNullOrWhiteSpace(titleToFind))
+            if (titleToFind != null)
             {
-                Console.WriteLine("Title cannot be empty!");
-                break;
+                DisplayTask(titleToFind);            
             }
-
-            TaskItem? taskToFind = tasks.FindTask(titleToFind);
-
-            if(taskToFind == null)
-            {
-                Console.WriteLine("Task not found!");
-            }
-            else
-            {
-                DisplayTask(taskToFind);
-            }
+            
             break;
 
         case "5":
@@ -139,42 +110,16 @@ while (isRunning)
             Console.WriteLine("Choose a status(select the number):");
             string? statusInput = Console.ReadLine();
 
-            TaskStatus selectedStatus = TaskStatus.Pending ;
-
-            bool validStatus = true;
-
-            switch (statusInput)
+            bool statusInputIsValid = Enum.TryParse(statusInput, out TaskStatus taskStatus);
+            if (statusInputIsValid && Enum.IsDefined(taskStatus))
             {
-                case "1":
-                    selectedStatus = TaskStatus.Pending;
-                    break;
-
-                case "2":
-                    selectedStatus = TaskStatus.InProgress;
-                    break;
-
-                case "3":
-                    selectedStatus = TaskStatus.Completed;
-                    break;
-
-                case "4":
-                    selectedStatus = TaskStatus.Cancelled;
-                    break;
-
-                default:
-                    Console.WriteLine("Invalid status!");
-                    validStatus = false;
-                    break;
+                List<TaskItem> taskFilteredByStatus = tasks.GetTasksByStatus(taskStatus);
+                DisplayTasks(taskFilteredByStatus);
             }
-
-            if (!validStatus)
+            else
             {
-                break;
+                Console.WriteLine("Option not valid!");
             }
-
-            List<TaskItem> filteredTasks = tasks.GetTasksByStatus(selectedStatus);
-
-            DisplayTasks(filteredTasks);
 
             break;
 
@@ -190,42 +135,17 @@ while (isRunning)
             Console.WriteLine("Choose a priority(select the number):");
             string? priorityInput = Console.ReadLine();
 
-            TaskPriority selectedPriority = TaskPriority.Normal ;
+            bool priorityInputIsValid = Enum.TryParse(priorityInput, out TaskPriority taskPriority);
 
-            bool validPriority = true;
-
-            switch (priorityInput)
+            if (priorityInputIsValid && Enum.IsDefined(taskPriority))
             {
-                case "1":
-                    selectedPriority = TaskPriority.Low;
-                    break;
-
-                case "2":
-                    selectedPriority = TaskPriority.Normal;
-                    break;
-
-                case "3":
-                    selectedPriority = TaskPriority.High;
-                    break;
-
-                case "4":
-                    selectedPriority = TaskPriority.Critical;
-                    break;
-
-                default:
-                    Console.WriteLine("Invalid priotity!");
-                    validPriority = false;
-                    break;
+                List<TaskItem> filteredByPriority = tasks.GetTasksByPriority(taskPriority);
+                DisplayTasks(filteredByPriority);
             }
-
-            if (!validPriority)
+            else
             {
-                break;
+                Console.WriteLine("Option not valid!");
             }
-
-            List<TaskItem> filteredTasksPriority = tasks.GetTasksByPriority(selectedPriority);
-
-            DisplayTasks(filteredTasksPriority);
 
 
             break;
@@ -235,7 +155,6 @@ while (isRunning)
             Console.WriteLine("2-Edit description");
             Console.WriteLine("3-Edit priority");
             Console.WriteLine("4-Edit status");
-            Console.WriteLine("5-Exit");
             string? editTaskOption = Console.ReadLine();
             switch (editTaskOption)
             {
@@ -287,17 +206,10 @@ while (isRunning)
                             Console.WriteLine("4-Critical");
                             string? taskToChangePriorityOption = Console.ReadLine();
                             bool result = Enum.TryParse(taskToChangePriorityOption, out TaskPriority priority);
-                        if (result)
+                        if (result && Enum.IsDefined(priority))
                         {
-                            if (!Enum.IsDefined(priority))
-                            {
-                                Console.WriteLine("Option not valid!");
-                            }
-                            else
-                            {
-                                taskToChangePriority.ChangePriority(priority);
-                                Console.WriteLine("Priority updated successfully!");
-                            }
+                            taskToChangePriority.ChangePriority(priority);
+                            Console.WriteLine("Priority updated successfully!");
                         }
                         else
                         {
@@ -317,34 +229,22 @@ while (isRunning)
                             Console.WriteLine("3-Completed");
                             Console.WriteLine("4-Cancelled");
                             string? taskToChangeStatusOption = Console.ReadLine();
-                        if (string.IsNullOrWhiteSpace(taskToChangeStatusOption))
-                        {
-                            Console.WriteLine("Option not valid!");
-                        }
-                        else
-                        {
+                        
                             bool result = Enum.TryParse(taskToChangeStatusOption, out TaskStatus status);
-                            if (result)
+                            if (result && Enum.IsDefined(status))
                             {
-                                if (!Enum.IsDefined(status))
-                                {
-                                    Console.WriteLine("Option not valid!");
-                                }
-                                else
-                                {
-                                    taskToChangeStatus.ChangeStatus(status);
-                                    Console.WriteLine("Status updated successfully!");
-                                }
+                                taskToChangeStatus.ChangeStatus(status);
+                                Console.WriteLine("Status updated successfully!");
                             }
                             else
                             {
                                 Console.WriteLine("Option not valid!");
                             }
-                        }
                     }
                 break;
 
                 default:
+                    Console.WriteLine("Option not valid!");
                 break;
             }
             break;
